@@ -1,0 +1,13 @@
+name: Print My Name
+
+on:
+  #push:
+  workflow_dispatch:
+
+jobs:
+  print-name:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Name
+        run: echo "my name is charankumar"
