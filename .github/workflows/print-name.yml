@@ -10,4 +10,4 @@ jobs:
 
     steps:
       - name: Print Name
-        run: echo "my name is charankumar"
+        run: echo "Workflow triggered by ${{ github.actor }}"
