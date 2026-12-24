@@ -1,0 +1,41 @@
+
+name: DevOps-CICD-Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate Python
+        run: python -m compileall app.py
+
+      - name: Run Application
+        run: python app.py
+
+      - name: Build Docker Image
+        run: docker build -t devops-app:v1 .
+
+      - name: Verify Docker Image
+        run: docker images
